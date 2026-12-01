@@ -8,8 +8,6 @@
 
 from urllib.parse import unquote, urlparse
 
-import yaml
-
 from tuxlava.devices import Device
 from tuxlava.devices.fvp import FVPDevice
 from tuxlava.devices.qemu import QemuDevice
@@ -24,6 +22,8 @@ class LAVADevice(Device):
             raise InvalidArgument("Missing argument --job-definition")
         parsed_url = urlparse(job_definition)
         job_definition = unquote(parsed_url.path)
+        import yaml
+
         with open(job_definition, "r") as job_file:
             try:
                 # Load yaml and dump data as string to verify that
