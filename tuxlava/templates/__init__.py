@@ -10,8 +10,6 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-import jinja2
-
 from tuxlava.utils import (
     compression,
     is_cpio_rootfs,
@@ -31,6 +29,8 @@ def to_json(value):
 
 @lru_cache(maxsize=None)
 def jobs():
+    import jinja2
+
     env = jinja2.Environment(
         autoescape=False,
         trim_blocks=True,
@@ -49,6 +49,8 @@ def jobs():
 
 @lru_cache(maxsize=None)
 def devices():
+    import jinja2
+
     env = jinja2.Environment(
         autoescape=False,
         trim_blocks=True,
@@ -60,6 +62,8 @@ def devices():
 
 @lru_cache(maxsize=None)
 def tests():
+    import jinja2
+
     return jinja2.Environment(
         autoescape=False,
         trim_blocks=True,

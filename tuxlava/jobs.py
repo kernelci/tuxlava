@@ -11,7 +11,6 @@ import re
 import shlex
 import tempfile
 
-from jinja2 import Environment, FileSystemLoader
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 from tuxlava.argparse import filter_options
@@ -320,6 +319,8 @@ class Job:
             if not self.device_dict.exists():
                 raise InvalidArgument(f"Device dict file not found: {self.device_dict}")
             # Load from external Jinja2 file (provided by kci-runner/baklaweb)
+            from jinja2 import Environment, FileSystemLoader
+
             env = Environment(loader=FileSystemLoader(self.device_dict.parent))
             template = env.get_template(self.device_dict.name)
             module = template.module
