@@ -10,7 +10,6 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-import requests
 import yaml
 
 from tuxlava.exceptions import InvalidArgument
@@ -26,6 +25,8 @@ def read_url(url):
             return Path(parsed.path).read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError) as e:
             raise InvalidArgument(f"{parsed.path}: can't read it: {e}")
+
+    import requests
 
     try:
         ret = requests_get(url)

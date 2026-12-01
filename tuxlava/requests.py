@@ -6,15 +6,15 @@
 #
 # SPDX-License-Identifier: MIT
 
-import requests
-from requests.adapters import HTTPAdapter
-from requests.packages import urllib3  # type: ignore
-from requests.packages.urllib3.util.retry import Retry  # type: ignore
-
 timeout = 60
 
 
 def get_session(*, retries):
+    import requests
+    from requests.adapters import HTTPAdapter
+    from requests.packages import urllib3  # type: ignore
+    from requests.packages.urllib3.util.retry import Retry  # type: ignore
+
     session = requests.Session()
     if urllib3.__version__ >= "1.26":
         allowed_methods = "allowed_methods"
