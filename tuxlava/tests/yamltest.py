@@ -10,8 +10,6 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-import yaml
-
 from tuxlava.exceptions import InvalidArgument
 from tuxlava.requests import requests_get
 from tuxlava.tests import Test
@@ -45,6 +43,8 @@ def pasted_text(text):
 
 
 def yaml_test_minutes(source, text):
+    import yaml
+
     try:
         items = yaml.safe_load(text)
     except yaml.YAMLError as e:
