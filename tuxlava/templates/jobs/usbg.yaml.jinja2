@@ -9,11 +9,6 @@ job_name: "tuxlava@{{ device.name }}: boot"
 priority: {{ LAVA_JOB_PRIORITY }}
 visibility: "{{ visibility }}"
 
-{% if device.lava_test_results_dir %}
-context:
-  lava_test_results_dir: {{ device.lava_test_results_dir }}
-{% endif %}
-
 {% if tags is defined and tags is sequence and tags is not string %}
 tags:
 {% for tag in tags %}
@@ -21,12 +16,11 @@ tags:
   - {{ tag }}
 {% endif %}
 {% endfor %}
-{% endif %}
 
+{% endif %}
 {%- set deploy_download_timeout = timeouts.deploy|default(30) %}
 {%- set deploy_timeout = timeouts.deploy|default(30) %}
 {%- set boot_timeout = timeouts.boot|default(25) %}
-
 timeouts:
   job:
     minutes: {{ deploy_download_timeout + deploy_timeout + boot_timeout + tests_timeout }}
