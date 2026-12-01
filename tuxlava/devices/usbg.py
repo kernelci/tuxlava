@@ -58,16 +58,9 @@ class UsbgDevice(Device):
     # after boot instead.
     transfer_overlay_download: str = ""
 
-    # Where LAVA keeps its results on the board.
-    overlay_dir: str = "/var/lib/"
-
     # Since LAVA 2026.06 the tarball holds the whole
     # lava_test_results_dir, var/lib/lava-N and not only lava-N.
     transfer_overlay_unpack: str = "tar -C / -xzf"
-
-    @property
-    def lava_test_results_dir(self) -> str:
-        return f"{self.overlay_dir}lava-%s"
 
     def postprocess_applies(self, downloads) -> bool:
         return all(k in downloads for k in self.postprocess_needs)
