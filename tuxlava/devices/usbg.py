@@ -63,7 +63,7 @@ class UsbgDevice(Device):
 
     # Since LAVA 2026.06 the tarball holds the whole
     # lava_test_results_dir, var/lib/lava-N and not only lava-N.
-    transfer_overlay_unpack: str = "tar -C / -xzvf"
+    transfer_overlay_unpack: str = "tar -C / -xzf"
 
     @property
     def lava_test_results_dir(self) -> str:
