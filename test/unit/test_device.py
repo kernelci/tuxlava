@@ -225,7 +225,7 @@ def test_usbg_unpacks_the_overlay_at_root(tmp_path):
     job = usbg_job(tmp_path)
     job.initialize()
     definition = job.render()
-    assert "unpack_command: tar -C / -xzvf" in definition
+    assert "unpack_command: tar -C / -xzf" in definition
     assert "lava_test_results_dir: /var/lib/lava-%s" in definition
 
 
