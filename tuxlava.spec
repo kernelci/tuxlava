@@ -1,5 +1,5 @@
 Name:      tuxlava
-Version:   0.30.0
+Version:   0.31.0
 Release:   0%{?dist}
 Summary:   TuxLAVA, helps to generate LAVA jobs
 License:   MIT
@@ -58,6 +58,9 @@ ln -sf ../share/tuxlava/run %{buildroot}/usr/bin/tuxlava
 %license LICENSE
 
 %changelog
+* Fri Dec 18 2026 Anders Roxell <anders.roxell@linaro.org> - 0.31.0-1
+- Release 0.31.0. See: https://github.com/kernelci/tuxlava/releases/tag/v0.31.0
+
 * Tue Nov 24 2026 Anders Roxell <anders.roxell@linaro.org> - 0.30.0-1
 - Release 0.30.0. See: https://github.com/kernelci/tuxlava/releases/tag/v0.30.0
 
