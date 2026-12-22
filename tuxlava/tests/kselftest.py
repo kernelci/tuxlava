@@ -508,6 +508,12 @@ class KSelftestNetAfUnix(KSelfTest):
     timeout = 15
 
 
+class KSelftestNetCan(KSelfTest):
+    name = "kselftest-net-can"
+    cmdfile = "net.can"
+    timeout = 5
+
+
 class KSelftestNetForwarding(KSelfTest):
     name = "kselftest-net-forwarding"
     cmdfile = "net.forwarding"
@@ -524,6 +530,36 @@ class KSelftestNetMptcp(KSelfTest):
     name = "kselftest-net-mptcp"
     cmdfile = "net.mptcp"
     timeout = 15
+
+
+class KSelftestNetNetfilter(KSelfTest):
+    name = "kselftest-net-netfilter"
+    cmdfile = "net.netfilter"
+    timeout = 15
+
+
+class KSelftestNetOpenvswitch(KSelfTest):
+    name = "kselftest-net-openvswitch"
+    cmdfile = "net.openvswitch"
+    timeout = 15
+
+
+class KSelftestNetOvpn(KSelfTest):
+    name = "kselftest-net-ovpn"
+    cmdfile = "net.ovpn"
+    timeout = 15
+
+
+class KSelftestNetPacketdrill(KSelfTest):
+    name = "kselftest-net-packetdrill"
+    cmdfile = "net.packetdrill"
+    timeout = 15
+
+
+class KSelftestNetPpp(KSelfTest):
+    name = "kselftest-net-ppp"
+    cmdfile = "net.ppp"
+    timeout = 5
 
 
 class KSelftestNetfilter(KSelfTest):
